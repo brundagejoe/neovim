@@ -1,0 +1,26 @@
+vim.env.PATH = vim.fn.expand("~/.local/share/mise/shims") .. ":" .. vim.env.PATH
+
+require("config.lazy")
+vim.cmd.colorscheme("cursor-dark")
+vim.opt.guicursor = "n-v-c-sm:block-Cursor,i-ci-ve:ver25-Cursor,r-cr-o:hor20-Cursor"
+vim.api.nvim_set_hl(0, "Cursor", { fg = "#1e1e1e", bg = "#f0f0f0" })
+
+vim.opt.number = true
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+
+vim.opt.clipboard = "unnamedplus"
+
+vim.keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Save" })
+vim.keymap.set("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit" })
+vim.keymap.set("n", "<leader>wq", "<cmd>wq<cr>", { desc = "Save and quit" })
+vim.keymap.set("n", "<leader>Q", "<cmd>q!<cr>", { desc = "Force quit" })
+
+-- Search for visually selected text across the project with Telescope
+vim.keymap.set("v", "F", function()
+	local saved = vim.fn.getreg('"')
+	vim.cmd([[noautocmd normal! y]])
+	local text = vim.fn.getreg('"')
+	vim.fn.setreg('"', saved)
+	require("telescope.builtin").live_grep({ default_text = text })
+end, { desc = "Grep visual selection" })
