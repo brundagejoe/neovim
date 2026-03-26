@@ -9,14 +9,14 @@ return {
 		"williamboman/mason-lspconfig.nvim",
 		config = function()
 			require("mason-lspconfig").setup({
-				ensure_installed = { "lua_ls", "ts_ls", "pyright" }
+				ensure_installed = { "lua_ls", "ts_ls", "pyright", "eslint" }
 			})
 		end
 	},
 	{
 		"neovim/nvim-lspconfig",
 		config = function()
-			local servers = { "lua_ls", "ts_ls", "pyright" }
+			local servers = { "lua_ls", "ts_ls", "pyright", "eslint" }
 			for _, server in ipairs(servers) do
 				vim.lsp.config(server, {})
 				vim.lsp.enable(server)
