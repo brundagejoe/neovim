@@ -10,7 +10,7 @@ return {
     lazy = false, -- neo-tree will lazily load itself
     keys = {
       {
-        "<C-b>",
+        "<D-b>",
         "<cmd>Neotree toggle reveal<cr>",
         desc = "Toggle Neo-tree",
       },
