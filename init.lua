@@ -14,6 +14,8 @@ vim.opt.clipboard = "unnamedplus"
 vim.keymap.set({ "n", "v" }, "<D-/>", "gcc", { remap = true, desc = "Toggle comment" })
 vim.keymap.set("i", "<D-/>", "<Esc>gcca", { remap = true, desc = "Toggle comment" })
 
+vim.keymap.set("n", "<Esc><Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlights" })
+
 vim.keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Save" })
 vim.keymap.set("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit" })
 vim.keymap.set("n", "<leader>wq", "<cmd>wq<cr>", { desc = "Save and quit" })
