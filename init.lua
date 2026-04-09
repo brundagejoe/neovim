@@ -10,6 +10,7 @@ vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 
 vim.opt.clipboard = "unnamedplus"
+vim.opt.wrap = false
 
 vim.keymap.set({ "n", "v" }, "<D-/>", "gcc", { remap = true, desc = "Toggle comment" })
 vim.keymap.set("i", "<D-/>", "<Esc>gcca", { remap = true, desc = "Toggle comment" })
