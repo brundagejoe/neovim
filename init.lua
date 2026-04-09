@@ -1,7 +1,10 @@
 vim.env.PATH = vim.fn.expand("~/.local/share/mise/shims") .. ":" .. vim.env.PATH
 
+vim.g.light_theme = "cursor-light"
+vim.g.dark_theme = "cursor-dark"
+vim.g.auto_follow_system = true
+
 require("config.lazy")
-vim.cmd.colorscheme("cursor-light")
 vim.opt.guicursor = "n-v-c-sm:block-Cursor,i-ci-ve:ver25-Cursor,r-cr-o:hor20-Cursor"
 vim.api.nvim_set_hl(0, "Cursor", { fg = "#1e1e1e", bg = "#f0f0f0" })
 
