@@ -15,15 +15,19 @@ return {
 	},
 	{
 		"neovim/nvim-lspconfig",
+		dependencies = { "saghen/blink.cmp" },
 		config = function()
+			local capabilities = require("blink.cmp").get_lsp_capabilities()
+
 			local servers = { "lua_ls", "ts_ls", "pyright", "eslint" }
 			for _, server in ipairs(servers) do
-				vim.lsp.config(server, {})
+				vim.lsp.config(server, { capabilities = capabilities })
 				vim.lsp.enable(server)
 			end
 
 			vim.lsp.config("ruby_lsp", {
 				cmd = { "mise", "exec", "--", "ruby-lsp" },
+				capabilities = capabilities,
 			})
 			vim.lsp.enable("ruby_lsp")
 
