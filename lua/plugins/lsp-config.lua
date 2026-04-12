@@ -9,7 +9,7 @@ return {
 		"williamboman/mason-lspconfig.nvim",
 		config = function()
 			require("mason-lspconfig").setup({
-				ensure_installed = { "lua_ls", "ts_ls", "pyright", "eslint" }
+				ensure_installed = { "lua_ls", "ts_ls", "pyright", "eslint", "tailwindcss" }
 			})
 		end
 	},
@@ -19,7 +19,7 @@ return {
 		config = function()
 			local capabilities = require("blink.cmp").get_lsp_capabilities()
 
-			local servers = { "lua_ls", "ts_ls", "pyright", "eslint" }
+			local servers = { "lua_ls", "ts_ls", "pyright", "eslint", "tailwindcss" }
 			for _, server in ipairs(servers) do
 				vim.lsp.config(server, { capabilities = capabilities })
 				vim.lsp.enable(server)
