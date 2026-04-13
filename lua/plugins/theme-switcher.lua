@@ -4,17 +4,16 @@ local function system_is_dark()
 end
 
 local function apply_theme(force_dark)
-  local dark
+  local theme
   if force_dark ~= nil then
-    dark = force_dark
+    theme = force_dark and vim.g.dark_theme or vim.g.light_theme
   elseif vim.g.auto_follow_system then
-    dark = system_is_dark()
+    theme = system_is_dark() and vim.g.dark_theme or vim.g.light_theme
   else
-    return
+    theme = vim.g.default_theme
   end
 
-  local theme = dark and vim.g.dark_theme or vim.g.light_theme
-  if vim.g.colors_name ~= theme then
+  if theme and vim.g.colors_name ~= theme then
     vim.cmd.colorscheme(theme)
   end
 end

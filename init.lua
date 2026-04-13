@@ -2,6 +2,7 @@ vim.env.PATH = vim.fn.expand("~/.local/share/mise/shims") .. ":" .. vim.env.PATH
 
 vim.g.light_theme = "cursor-light"
 vim.g.dark_theme = "cursor-dark"
+vim.g.default_theme = "cursor-dark"
 vim.g.auto_follow_system = true
 
 require("config.lazy")
