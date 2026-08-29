@@ -1,13 +1,39 @@
+local function pick(name, opts)
+  return function()
+    require("telescope.builtin")[name](opts or {})
+  end
+end
+
 return {
-    'nvim-telescope/telescope.nvim', version = '*',
-    dependencies = {
-        'nvim-lua/plenary.nvim',
-        { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
-    },
-    keys = {
-        { '<leader>ff', function() require('telescope.builtin').find_files() end, desc = 'Telescope find files' },
-        { '<leader>fg', function() require('telescope.builtin').live_grep() end, desc = 'Telescope live grep' },
-        { '<leader>fb', function() require('telescope.builtin').buffers() end, desc = 'Telescope buffers' },
-        { '<leader>fh', function() require('telescope.builtin').help_tags() end, desc = 'Telescope help tags' },
-    },
+  "nvim-telescope/telescope.nvim",
+  version = "*",
+  cmd = "Telescope",
+  dependencies = {
+    "nvim-lua/plenary.nvim",
+    { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+  },
+  keys = {
+    { "<leader>ff", pick("find_files"), desc = "Telescope find files" },
+    { "<leader>fg", pick("live_grep"), desc = "Telescope live grep" },
+    { "<leader>fb", pick("buffers"), desc = "Telescope buffers" },
+    { "<leader>fh", pick("help_tags"), desc = "Telescope help tags" },
+    { "<leader>fo", pick("oldfiles"), desc = "Telescope recent files" },
+    { "<leader>fr", pick("resume"), desc = "Telescope resume last picker" },
+    { "<leader>fw", pick("grep_string"), desc = "Telescope grep word under cursor" },
+    { "<leader>fd", pick("diagnostics"), desc = "Telescope diagnostics" },
+    { "<leader>fs", pick("lsp_document_symbols"), desc = "Telescope document symbols" },
+    { "<leader>fS", pick("lsp_dynamic_workspace_symbols"), desc = "Telescope workspace symbols" },
+  },
+  config = function()
+    local telescope = require("telescope")
+    telescope.setup({
+      defaults = {
+        path_display = { "truncate" },
+      },
+      extensions = {
+        fzf = {},
+      },
+    })
+    telescope.load_extension("fzf")
+  end,
 }
