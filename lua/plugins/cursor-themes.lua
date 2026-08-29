@@ -1,5 +1,5 @@
 return {
-  'duarteocarmo/cursor-themes',
+  "duarteocarmo/cursor-themes",
   lazy = false,
   priority = 1000,
 }

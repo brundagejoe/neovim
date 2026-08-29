@@ -20,7 +20,9 @@ end
 
 -- Apply after all plugins are loaded
 vim.api.nvim_create_autocmd("VimEnter", {
-  callback = function() apply_theme() end,
+  callback = function()
+    apply_theme()
+  end,
 })
 
 -- Re-check when Neovim regains focus
