@@ -26,6 +26,9 @@ return {
       vim.lsp.config("ruby_lsp", { cmd = { "mise", "exec", "--", "ruby-lsp" } })
       vim.lsp.enable("ruby_lsp")
 
+      -- rust-analyzer resolves through the mise shims on PATH.
+      vim.lsp.enable("rust_analyzer")
+
       vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
       vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
     end,

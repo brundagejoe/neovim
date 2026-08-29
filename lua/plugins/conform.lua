@@ -29,6 +29,7 @@ return {
       markdown = { "prettierd" },
       yaml = { "prettierd" },
       ruby = { lsp_format = "prefer" },
+      rust = { "rustfmt" },
     },
   },
 }

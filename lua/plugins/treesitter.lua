@@ -22,6 +22,7 @@ local ensure_installed = {
   "query",
   "regex",
   "ruby",
+  "rust",
   "scss",
   "sql",
   "toml",
