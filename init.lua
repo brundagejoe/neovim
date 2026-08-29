@@ -27,6 +27,7 @@ vim.opt.splitbelow = true
 vim.opt.updatetime = 250
 vim.opt.confirm = true
 vim.opt.cursorline = true
+vim.opt.winborder = "rounded"
 
 vim.diagnostic.config({
   virtual_text = { spacing = 2 },
