@@ -9,6 +9,7 @@ return {
   },
   keys = {
     { "<D-b>", "<cmd>Neotree toggle reveal<cr>", desc = "Toggle Neo-tree" },
+    { "<D-g>", "<cmd>Neotree toggle git_status<cr>", desc = "Toggle git changes" },
   },
   opts = {
     window = {
