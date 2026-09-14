@@ -16,12 +16,16 @@ return {
       end,
     })
 
+    -- Load outside the VimEnter autocmd chain. Inside it, vim.lsp.enable()'s
+    -- doautoall FileType marks the restored buffer as already detected, so
+    -- filetype detection (and therefore LSP attach) is skipped.
     vim.api.nvim_create_autocmd("VimEnter", {
       group = group,
-      nested = true,
       callback = function()
         if vim.fn.argc() == 0 and not from_stdin then
-          require("persistence").load()
+          vim.schedule(function()
+            require("persistence").load()
+          end)
         end
       end,
     })
