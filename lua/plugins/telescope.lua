@@ -30,6 +30,7 @@ return {
     { "<leader>fd", pick("diagnostics"), desc = "Telescope diagnostics" },
     { "<leader>fs", pick("lsp_document_symbols"), desc = "Telescope document symbols" },
     { "<leader>fS", pick("lsp_dynamic_workspace_symbols"), desc = "Telescope workspace symbols" },
+    { "grr", pick("lsp_references", { include_declaration = false }), desc = "References" },
   },
   config = function()
     local telescope = require("telescope")
