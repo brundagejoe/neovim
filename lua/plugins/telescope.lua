@@ -11,7 +11,14 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+    "nvim-telescope/telescope-ui-select.nvim",
   },
+  init = function()
+    vim.ui.select = function(...)
+      require("lazy").load({ plugins = { "telescope.nvim" } })
+      return vim.ui.select(...)
+    end
+  end,
   keys = {
     { "<leader>ff", pick("find_files"), desc = "Telescope find files" },
     { "<leader>fg", pick("live_grep"), desc = "Telescope live grep" },
@@ -32,8 +39,10 @@ return {
       },
       extensions = {
         fzf = {},
+        ["ui-select"] = { require("telescope.themes").get_cursor() },
       },
     })
     telescope.load_extension("fzf")
+    telescope.load_extension("ui-select")
   end,
 }
