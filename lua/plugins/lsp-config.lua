@@ -11,15 +11,46 @@ return {
       "saghen/blink.cmp",
       "mason-org/mason.nvim",
       "mason-org/mason-lspconfig.nvim",
+      "b0o/SchemaStore.nvim",
     },
     config = function()
       vim.lsp.config("*", {
         capabilities = require("blink.cmp").get_lsp_capabilities(),
       })
 
+      vim.lsp.config("jsonls", {
+        settings = {
+          json = {
+            schemas = require("schemastore").json.schemas(),
+            validate = { enable = true },
+          },
+        },
+      })
+      vim.lsp.config("yamlls", {
+        settings = {
+          yaml = {
+            -- Use SchemaStore.nvim's catalog instead of yamlls's built-in download.
+            schemaStore = { enable = false, url = "" },
+            schemas = require("schemastore").yaml.schemas(),
+          },
+        },
+      })
+
       -- Enables every server it installs via vim.lsp.enable().
       require("mason-lspconfig").setup({
-        ensure_installed = { "lua_ls", "ts_ls", "pyright", "eslint", "tailwindcss", "ruff" },
+        ensure_installed = {
+          "lua_ls",
+          "ts_ls",
+          "pyright",
+          "eslint",
+          "tailwindcss",
+          "ruff",
+          "jsonls",
+          "yamlls",
+          "bashls",
+          "cssls",
+          "html",
+        },
       })
 
       -- Managed by mise rather than Mason.
