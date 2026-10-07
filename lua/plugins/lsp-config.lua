@@ -19,7 +19,7 @@ return {
 
       -- Enables every server it installs via vim.lsp.enable().
       require("mason-lspconfig").setup({
-        ensure_installed = { "lua_ls", "ts_ls", "pyright", "eslint", "tailwindcss" },
+        ensure_installed = { "lua_ls", "ts_ls", "pyright", "eslint", "tailwindcss", "ruff" },
       })
 
       -- Managed by mise rather than Mason.

@@ -28,6 +28,7 @@ return {
       html = { "prettierd" },
       markdown = { "prettierd" },
       yaml = { "prettierd" },
+      python = { "ruff_organize_imports", "ruff_format" },
       ruby = { lsp_format = "prefer" },
       rust = { "rustfmt" },
     },
