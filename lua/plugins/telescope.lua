@@ -45,5 +45,11 @@ return {
     })
     telescope.load_extension("fzf")
     telescope.load_extension("ui-select")
+
+    local function style_preview_line()
+      vim.api.nvim_set_hl(0, "TelescopePreviewLine", { link = "Visual" })
+    end
+    style_preview_line()
+    vim.api.nvim_create_autocmd("ColorScheme", { callback = style_preview_line })
   end,
 }
