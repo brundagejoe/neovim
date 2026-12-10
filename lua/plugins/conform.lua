@@ -32,6 +32,8 @@ return {
         python = { "ruff_organize_imports", "ruff_format" },
         ruby = { lsp_format = "prefer" },
         rust = { "rustfmt" },
+        -- goimports is installed with `go install` into the mise Go toolchain, like gopls.
+        go = { "goimports", "gofmt" },
       },
     },
   },

@@ -60,6 +60,26 @@ return {
       -- rust-analyzer resolves through the mise shims on PATH.
       vim.lsp.enable("rust_analyzer")
 
+      -- gopls resolves through the mise shims on PATH.
+      vim.lsp.config("gopls", {
+        settings = {
+          gopls = {
+            staticcheck = true,
+            usePlaceholders = true,
+            completeUnimported = true,
+            analyses = { unusedparams = true, shadow = true },
+            hints = {
+              assignVariableTypes = true,
+              compositeLiteralFields = true,
+              constantValues = true,
+              parameterNames = true,
+              rangeVariableTypes = true,
+            },
+          },
+        },
+      })
+      vim.lsp.enable("gopls")
+
       vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
       vim.keymap.set({ "n", "v" }, "gra", function()
         vim.lsp.buf.code_action({
